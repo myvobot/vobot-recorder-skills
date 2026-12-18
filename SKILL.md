@@ -39,7 +39,7 @@ Never put the key in files, command arguments, logs or replies. The key prefix d
 | Summary, notes, minutes | See "Generate", `prepare summary` |
 | Golden moments | `prepare golden` |
 | Outline, chapters | `prepare outline` |
-| Read existing content | `summaries`, `summary [--id]`, `golden`, `outline`, `notes` |
+| Read existing content | `summaries <task>`, `summary <task> [--id ID]` (without `--id`: the main summary, or the latest one if there is none), `golden <task>`, `outline <task>`, `notes <task>` |
 | Rename | `rename <task> --title "New title"` |
 | Name speakers | Read the transcript first to confirm the numbers, then `speakers <task> --set 1=Alice --set 2=Bob`. Applies to everything that speaker said; do it before `prepare` |
 | Fix typos, unify terms | `find-replace`, see "Edit the transcript" |
@@ -123,7 +123,7 @@ Without `--yes` these commands only return a preview. Explain the preview's impa
 |---|---|
 | `retranscribe` | Uses transcription minutes; replaces the transcript; loses transcript edits and speaker names; clears all summaries, golden moments and outlines |
 | `delete` | Deletes the task, transcript, all summaries, golden moments and outline; cannot be undone. The audio and note images stay in the cloud until the recording is fully deleted in the App |
-| `summary-delete` | Deletes one summary |
+| `summary-delete <task> <summary_id>` | Deletes one summary |
 | `find-replace`, `edit-transcript` | Overwrite the transcript |
 | `card-update`, `card-image` | Card content and images become public immediately |
 

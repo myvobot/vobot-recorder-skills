@@ -1028,6 +1028,12 @@ def cmd_summaries(args):
 def cmd_summary(args):
     base = task_path(args.task)
     doc = get(f"{base}/summaries/{args.id}") if args.id else get(base + "/summary")
+    if not args.id and not doc.get("content"):
+        # Summaries published through the API are not the main summary; fall back to the latest one.
+        items = get(base + "/summaries").get("data") or []
+        if items:
+            latest = max(items, key=lambda item: item.get("updated_at") or "")
+            doc = get(f"{base}/summaries/{latest['summary_id']}")
     if args.out:
         content = doc.get("content") or ""
         if not content:
