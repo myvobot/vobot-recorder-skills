@@ -1,33 +1,41 @@
 # Vobot Recorder Skill
 
-Work with your Vobot Recorder recordings from AI tools such as Claude Code and Codex, in plain language: transcribe audio files, find and read recordings, write summaries and meeting notes, rename speakers, fix transcripts, export, and edit your business card.
+**English** | [简体中文](README.zh-CN.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [日本語](README.ja.md)
 
-> **Status:** the skill is being prepared for release. The install commands below will work once it is published to this repository.
+Work with your Vobot Recorder recordings from AI agents such as Claude Code and Codex, in plain language: transcribe audio files, find and read recordings, write summaries and meeting notes, rename speakers, fix transcripts, export, and edit your business card.
 
-[中文说明](#中文说明)
+## Quick start
 
-## Install
+Give your AI agent this message:
+
+> Install the Vobot Recorder skill from https://github.com/myvobot/vobot-recorder-skills and help me set it up.
+
+The agent installs the skill and then walks you through creating and saving your API key. The steps it follows are in [For AI agents](#for-ai-agents) below.
+
+## Install manually
 
 **Option 1: npx ([skills.sh](https://skills.sh))**
 
 ```bash
-npx skills add myvobot/vobot-recorder-skills
+npx skills add myvobot/vobot-recorder-skills -g
 ```
 
-**Option 2: manual**
+**Option 2: git**
 
-Clone this repository into your tool's skills folder:
+Clone this repository into your agent's skills folder, in a folder named `vobot-recorder`:
 
-| Tool | Skills folder |
+| Agent | Skills folder |
 | --- | --- |
 | Claude Code | `~/.claude/skills/` |
-| Codex | `~/.agents/skills/` |
+| Codex, Gemini CLI, GitHub Copilot, OpenCode and other agents that read `~/.agents/skills/` | `~/.agents/skills/` |
 
 ```bash
 git clone https://github.com/myvobot/vobot-recorder-skills.git ~/.claude/skills/vobot-recorder
 ```
 
 Requirements: Python 3.8 or later (standard library only). `ffprobe` (from FFmpeg) is recommended for reading audio duration.
+
+To update, run `git pull` in the skill folder, or run the `npx skills add` command again.
 
 ## Set up your API key
 
@@ -63,42 +71,32 @@ Transcription uses your account's transcription minutes, the same as in the app.
 
 ## Privacy
 
-Your API key is stored only on your computer. The skill reaches only your own recordings and business cards, through the key you created.
+Your API key is stored only on your computer (`~/.vobot-recorder/`). The skill reaches only your own recordings and business cards, through the key you created.
+
+## For AI agents
+
+Follow these steps when a user asks you to install this skill. Run the commands yourself; ask the user only for the API key step.
+
+1. **Check Python.** Run `python3 --version`; 3.8 or later is required. If it is missing, tell the user to install Python 3 and stop.
+2. **Pick the skills folder** for the agent you are running in: Claude Code uses `~/.claude/skills`; Codex, Gemini CLI, GitHub Copilot, OpenCode and other agents that read the shared folder use `~/.agents/skills`. If unsure, install to both.
+3. **Install** into a folder named exactly `vobot-recorder` (it must match the `name` in `SKILL.md`):
+
+   ```bash
+   git clone --depth 1 https://github.com/myvobot/vobot-recorder-skills.git ~/.claude/skills/vobot-recorder
+   ```
+
+   If the folder already exists, run `git -C <folder> pull` instead. Without git, download `https://github.com/myvobot/vobot-recorder-skills/archive/refs/heads/main.zip` and extract its contents into the same folder, so that `SKILL.md` sits directly inside it.
+4. **Check the install:** `python3 <folder>/scripts/vobot_recorder.py status`. On a new install it returns `missing_key`; that is expected.
+5. **Guide the user through the key.** Tell them, in their language:
+   - open the Vobot Recorder app, go to **Me → API Key**, and create a key (it is shown only once);
+   - run `python3 <folder>/scripts/vobot_recorder.py login` in their own terminal and paste the key there (the input is hidden).
+
+   Ask them not to paste the key into the chat. If they paste it anyway, save it with `login` through standard input as described in `SKILL.md`, and never repeat it.
+6. **Confirm:** run `status` again and check for `"ok": true`. Then tell the user the skill is ready, give two or three example requests from [What you can ask](#what-you-can-ask), and mention that `ffprobe` (FFmpeg) is needed for transcribing files if `ffprobe -version` fails.
+7. Most agents pick up new skills automatically. If the skill does not show up, tell the user to start a new session (Claude Code: `/reload-skills`).
+
+From then on, follow `SKILL.md` for every request.
 
 ## License
 
-See [LICENSE](LICENSE).
-
----
-
-## 中文说明
-
-在 Claude Code、Codex 等 AI 工具里用自然语言操作你的 Vobot Recorder 录音：转写音频文件、查找和阅读录音、写总结和会议纪要、给说话人命名、修改转写、导出，以及编辑电子名片。
-
-> **状态：** Skill 正在准备发布，发布到本仓库后下面的安装命令即可使用。
-
-### 安装
-
-```bash
-npx skills add myvobot/vobot-recorder-skills
-```
-
-或手动克隆到工具的 skills 目录：Claude Code 是 `~/.claude/skills/`，Codex 是 `~/.agents/skills/`。
-
-需要 Python 3.8 及以上（只用标准库）；建议安装 FFmpeg 的 `ffprobe`，用来读取音频时长。
-
-### 配置 API Key
-
-1. 在 Vobot Recorder App「我的 → API Key」里创建 Key。完整 Key 只显示一次，请复制保存。
-2. 在终端进入已安装的 Skill 目录，运行 `python3 scripts/vobot_recorder.py login` 保存 Key，输入时不显示；也可以设置环境变量 `VOBOT_RECORDER_API_KEY`。
-
-Key 决定连接哪个服务器（`vukcn_` 或 `vukus_` 开头），无需其他配置。Key 等同密码，不要发到聊天里或交给他人；泄露后在 App 里撤销，撤销后立即失效。
-
-### 可以这样说
-
-> 「把 meeting.m4a 转写一下，中文，大概 4 个人。」
-> 「列一下我上周的录音。」
-> 「给标题是《产品评审》的录音写一份会议纪要。」
-> 「用这周的录音帮我写周报。」
-
-支持 mp3、wav、ogg、m4a。转写消耗账号的转写分钟数，与 App 相同。删除录音、重新转写前都会先向你确认。
+[MIT](LICENSE)
