@@ -39,7 +39,7 @@ Zum Aktualisieren führst du `git pull` im Skill-Ordner aus oder startest den Be
 
 ## API-Key einrichten
 
-1. Öffne in der Vobot-Recorder-App **Me → API Key** und erstelle einen Key. Der vollständige Key wird nur einmal angezeigt; kopiere ihn.
+1. Öffne in der Vobot-Recorder-App **Profil → Agent-Zugriffsschlüssel** und erstelle einen Key. Der vollständige Key wird nur einmal angezeigt; kopiere ihn.
 2. Speichere den Key auf deinem Computer. Führe dies in einem Terminal im installierten Skill-Ordner aus; die Eingabe wird nicht angezeigt:
 
    ```bash
@@ -88,7 +88,7 @@ Befolge diese Schritte, wenn ein Nutzer dich bittet, diesen Skill zu installiere
    Existiert der Ordner bereits, führe stattdessen `git -C <folder> pull` aus. Ohne git lädst du `https://github.com/myvobot/vobot-recorder-skills/archive/refs/heads/main.zip` herunter und entpackst den Inhalt in denselben Ordner, sodass `SKILL.md` direkt darin liegt.
 4. **Installation prüfen:** `python3 <folder>/scripts/vobot_recorder.py status`. Bei einer Neuinstallation wird `missing_key` zurückgegeben; das ist zu erwarten.
 5. **Den Nutzer durch die Key-Einrichtung führen.** Sage ihm in seiner Sprache:
-   - die Vobot-Recorder-App öffnen, zu **Me → API Key** gehen und einen Key erstellen (er wird nur einmal angezeigt);
+   - die Vobot-Recorder-App öffnen, zu **Profil → Agent-Zugriffsschlüssel** gehen und einen Key erstellen (er wird nur einmal angezeigt);
    - `python3 <folder>/scripts/vobot_recorder.py login` im eigenen Terminal ausführen und den Key dort einfügen (die Eingabe wird nicht angezeigt).
 
    Bitte ihn, den Key nicht in den Chat einzufügen. Falls er ihn trotzdem einfügt, speichere ihn wie in `SKILL.md` beschrieben mit `login` über die Standardeingabe und wiederhole ihn niemals.

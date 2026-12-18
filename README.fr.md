@@ -39,7 +39,7 @@ Pour mettre à jour, exécutez `git pull` dans le dossier du skill, ou relancez 
 
 ## Configurer votre clé API
 
-1. Dans l'application Vobot Recorder, ouvrez **Me → API Key** et créez une clé. La clé complète n'est affichée qu'une seule fois ; copiez-la.
+1. Dans l'application Vobot Recorder, ouvrez **Moi → Clés d'accès pour agents** et créez une clé. La clé complète n'est affichée qu'une seule fois ; copiez-la.
 2. Enregistrez la clé sur votre ordinateur. Exécutez cette commande dans un terminal, depuis le dossier où le skill est installé ; la saisie est masquée :
 
    ```bash
@@ -88,7 +88,7 @@ Suivez ces étapes lorsqu'un utilisateur vous demande d'installer ce skill. Exé
    Si le dossier existe déjà, exécutez plutôt `git -C <folder> pull`. Sans git, téléchargez `https://github.com/myvobot/vobot-recorder-skills/archive/refs/heads/main.zip` et extrayez son contenu dans le même dossier, de sorte que `SKILL.md` se trouve directement à l'intérieur.
 4. **Vérifiez l'installation :** `python3 <folder>/scripts/vobot_recorder.py status`. Sur une installation neuve, la commande renvoie `missing_key` ; c'est normal.
 5. **Guidez l'utilisateur pour la clé.** Dites-lui, dans sa langue :
-   - d'ouvrir l'application Vobot Recorder, d'aller dans **Me → API Key** et de créer une clé (elle n'est affichée qu'une seule fois) ;
+   - d'ouvrir l'application Vobot Recorder, d'aller dans **Moi → Clés d'accès pour agents** et de créer une clé (elle n'est affichée qu'une seule fois) ;
    - d'exécuter `python3 <folder>/scripts/vobot_recorder.py login` dans son propre terminal et d'y coller la clé (la saisie est masquée).
 
    Demandez-lui de ne pas coller la clé dans la conversation. S'il la colle malgré tout, enregistrez-la avec `login` via l'entrée standard, comme décrit dans `SKILL.md`, et ne la répétez jamais.

@@ -39,7 +39,7 @@ git clone https://github.com/myvobot/vobot-recorder-skills.git ~/.claude/skills/
 
 ## 设置 API key
 
-1. 在 Vobot Recorder 应用中打开 **我的 → API Key** 并创建一个 key。完整的 key 只显示一次，请复制保存。
+1. 在 Vobot Recorder 应用中打开 **我的 → AI 工具访问 Key** 并创建一个 key。完整的 key 只显示一次，请复制保存。
 2. 把 key 保存到你的电脑上。在已安装的 skill 文件夹中，于终端运行下面的命令；输入内容不会显示：
 
    ```bash
@@ -88,7 +88,7 @@ key 决定使用哪个服务器（以 `vukus_` 或 `vukcn_` 开头的 key），�
    如果该文件夹已存在，改为运行 `git -C <folder> pull`。没有 git 时，下载 `https://github.com/myvobot/vobot-recorder-skills/archive/refs/heads/main.zip`，并将其内容解压到同一个文件夹，使 `SKILL.md` 直接位于该文件夹内。
 4. **检查安装：** `python3 <folder>/scripts/vobot_recorder.py status`。全新安装时会返回 `missing_key`，这是正常的。
 5. **引导用户设置 key。** 用用户的语言告诉他们：
-   - 打开 Vobot Recorder 应用，进入 **我的 → API Key**，创建一个 key（只显示一次）；
+   - 打开 Vobot Recorder 应用，进入 **我的 → AI 工具访问 Key**，创建一个 key（只显示一次）；
    - 在他们自己的终端中运行 `python3 <folder>/scripts/vobot_recorder.py login`，并在其中粘贴 key（输入内容不会显示）。
 
    请他们不要把 key 粘贴到聊天里。如果他们还是粘贴了，按 `SKILL.md` 中的说明，通过标准输入用 `login` 保存，并且不要复述这个 key。

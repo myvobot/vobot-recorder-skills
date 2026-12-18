@@ -39,7 +39,7 @@ To update, run `git pull` in the skill folder, or run the `npx skills add` comma
 
 ## Set up your API key
 
-1. In the Vobot Recorder app, open **Me → API Key** and create a key. The full key is shown only once; copy it.
+1. In the Vobot Recorder app, open **Me → Agent Access Keys** and create a key. The full key is shown only once; copy it.
 2. Save the key on your computer. Run this in a terminal from the installed skill folder; the input is hidden:
 
    ```bash
@@ -88,7 +88,7 @@ Follow these steps when a user asks you to install this skill. Run the commands 
    If the folder already exists, run `git -C <folder> pull` instead. Without git, download `https://github.com/myvobot/vobot-recorder-skills/archive/refs/heads/main.zip` and extract its contents into the same folder, so that `SKILL.md` sits directly inside it.
 4. **Check the install:** `python3 <folder>/scripts/vobot_recorder.py status`. On a new install it returns `missing_key`; that is expected.
 5. **Guide the user through the key.** Tell them, in their language:
-   - open the Vobot Recorder app, go to **Me → API Key**, and create a key (it is shown only once);
+   - open the Vobot Recorder app, go to **Me → Agent Access Keys**, and create a key (it is shown only once);
    - run `python3 <folder>/scripts/vobot_recorder.py login` in their own terminal and paste the key there (the input is hidden).
 
    Ask them not to paste the key into the chat. If they paste it anyway, save it with `login` through standard input as described in `SKILL.md`, and never repeat it.

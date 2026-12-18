@@ -16,7 +16,7 @@ Output is JSON. On failure, read `error.code` and `error.hint` on stderr. Reply 
 
 ## Step 1: check the key
 
-Run `$VR status` first. If it returns `missing_key`, guide the user to get a key: in the Vobot Recorder App, open **Me → API Key** and create one. The full key is shown only once.
+Run `$VR status` first. If it returns `missing_key`, guide the user to get a key: in the Vobot Recorder App, open **Me → Agent Access Keys** (Chinese UI: **我的 → AI 工具访问 Key**) and create one. The full key is shown only once.
 
 - Prefer that the user saves it themselves by running `python3 <this skill's folder>/scripts/vobot_recorder.py login` in a terminal; the input is hidden.
 - If the user has already sent you the key, save it through standard input and never repeat it afterwards:

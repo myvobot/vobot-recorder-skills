@@ -39,7 +39,7 @@ git clone https://github.com/myvobot/vobot-recorder-skills.git ~/.claude/skills/
 
 ## API キーを設定する
 
-1. Vobot Recorder アプリで **Me → API Key** を開き、キーを作成します。キーの全文は一度しか表示されないので、必ずコピーしてください。
+1. Vobot Recorder アプリで **マイページ → AI ツール用アクセスキー** を開き、キーを作成します。キーの全文は一度しか表示されないので、必ずコピーしてください。
 2. キーをお使いのコンピュータに保存します。インストール済みのスキルフォルダでターミナルから次を実行してください。入力内容は表示されません。
 
    ```bash
@@ -88,7 +88,7 @@ API キーはお使いのコンピュータ（`~/.vobot-recorder/`）にのみ�
    フォルダがすでにある場合は、代わりに `git -C <folder> pull` を実行します。git がない場合は、`https://github.com/myvobot/vobot-recorder-skills/archive/refs/heads/main.zip` をダウンロードし、`SKILL.md` がフォルダ直下に来るように、中身を同じフォルダへ展開します。
 4. **インストールを確認する。** `python3 <folder>/scripts/vobot_recorder.py status` を実行します。新規インストールでは `missing_key` が返りますが、想定どおりの動作です。
 5. **キーの設定を案内する。** ユーザーの言語で次のように伝えてください。
-   - Vobot Recorder アプリを開き、**Me → API Key** でキーを作成する（表示されるのは一度だけ）。
+   - Vobot Recorder アプリを開き、**マイページ → AI ツール用アクセスキー** でキーを作成する（表示されるのは一度だけ）。
    - 自分のターミナルで `python3 <folder>/scripts/vobot_recorder.py login` を実行し、そこにキーを貼り付ける（入力内容は表示されません）。
 
    キーをチャットに貼り付けないよう依頼してください。それでも貼り付けられた場合は、`SKILL.md` の説明に従って標準入力経由で `login` を使って保存し、キーを繰り返し書き出さないでください。
